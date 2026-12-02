@@ -14,6 +14,10 @@ LINE = (
 
 
 def main():
+    # Enforce the competition's gate in-code, so a future edit that breaks
+    # it fails loudly instead of silently submitting an invalid entry.
+    if not (1 <= len(LINE) <= 140) or "\n" in LINE or not LINE.strip():
+        raise SystemExit("entry line fails the 1-140 char single-line gate")
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
         f.write(LINE)
